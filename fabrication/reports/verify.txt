@@ -1,0 +1,2 @@
+checked 194 pads, 25 footprints; unconnected=0; failures=0
+PASS

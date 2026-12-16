@@ -1,0 +1,24 @@
+Ref,Qty,Value,Part / description,Footprint,Notes
+U3,1,Pico2-XL,Olimex Pico2-XL RP2350B module,P2350Pico2XL,"2x20 headers, two double rows (as V1.31)"
+U1,1,Tiny RTC,"I2C RTC module DS1307 + AT24C32 EEPROM (""Tiny RTC"")",DS1307Module_BatteryUP,"Disable charger if using CR2032"
+U2,1,MCP23009-E/P,"Microchip MCP23009 8-bit I2C I/O expander, DIP-18",DIP-18_W7.62mm,"Use DIP-18 socket; required by stock firmware"
+J3,1,MicroSD module,"SPI micro-SD module 6-pin GND/VCC/MISO/MOSI/SCK/CS (HW-125 / Catalex), 5V supply",MicroSD_Module_SPI_1x06,"Mount flat on straight 6-pin header; check pin order"
+D2,1,1N5817,"Schottky diode 20V 1A, DO-41",D_DO-41_SOD81_P10.16mm_Horizontal,
+D0,1,LED green,"5 mm LED, green",LED_D5.0mm,Bottom side
+D1,1,LED red,"5 mm LED, red",LED_D5.0mm,Bottom side
+R1,1,1k,"Resistor 1/4W axial",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+R2,1,1k,"Resistor 1/4W axial",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+R3,1,75R,"Resistor 1/4W axial",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+R4,1,270R,"Resistor 1/4W axial",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+R5,1,470R,"Resistor 1/4W axial",R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
+C1,1,10uF 16V,"Aluminium electrolytic, radial D5 mm, 2.0 mm pitch",CP_Radial_D5.0mm_P2.00mm,Polarised
+C4,1,47uF 16V,"Aluminium electrolytic, radial D5 mm, 2.0 mm pitch",CP_Radial_D5.0mm_P2.00mm,Polarised
+C2,1,100nF,"Ceramic capacitor, 2.5 mm pitch",C_Disc_D3.0mm_W1.6mm_P2.50mm,
+C3,1,100nF,"Ceramic capacitor, 2.5 mm pitch",C_Disc_D3.0mm_W1.6mm_P2.50mm,
+C5,1,1uF 50V X7R,"Ceramic (MLCC) capacitor, radial, 2.5 mm pitch",C_Disc_D3.0mm_W1.6mm_P2.50mm,
+SW0,1,Config,"Tactile switch 6x6 mm right-angle (PTS645 type)",SW_Tactile_SPST_Angled_PTS645Vx83-2LFS,
+SW1,1,Reset,"Tactile switch 6x6 mm right-angle (PTS645 type)",SW_Tactile_SPST_Angled_PTS645Vx83-2LFS,
+VideoConnector1,1,RCA,"PCB RCA/phono socket (as V1.31)",ZX Video1,
+J2,1,External SPI,"2x3 right-angle pin header 2.54 mm",PinHeader_2x03_P2.54mm_Horizontal,Optional
+J5,1,I2C_and_UART,"2x4 right-angle pin header 2.54 mm",PinHeader_2x04_P2.54mm_Horizontal,Optional
+J7,1,Video75,"1x2 pin header 2.54 mm + jumper",PinHeader_1x02_P2.54mm_Vertical,

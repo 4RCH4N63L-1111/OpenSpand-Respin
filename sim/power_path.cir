@@ -1,0 +1,30 @@
+* OpenSpand Respin - ZX81 +5V -> D2 (1N5817) -> +5V rail -> SD module LDO input
+* Sweeps the total interface load (Pico2 XL + RTC + MCP23009 + SD module) and
+* reports the rail voltage after the Schottky for a nominal and a weak ZX81 supply.
+* The SD module's AMS1117-3.3 needs Vin >= ~4.3 V for full 3.3 V; SD cards run
+* from 2.7 V, so anything above ~3.8 V at the LDO input is still in spec.
+.model D1N5817 D(Is=31.7u Rs=0.051 N=1.373 Cjo=190p M=0.3 Eg=0.69 Xti=2 Iave=1 Vpk=20)
+.param VZX=5.0
+Vzx zx 0 {VZX}
+D2 zx rail D1N5817
+Iload rail 0 0.1
+.control
+  echo "Vzx  Iload(mA)  Vrail(V)  Vf(mV)" > power_path.out
+  foreach vz 5.0 4.75
+    alterparam VZX = $vz
+    reset
+    dc Iload 0.05 0.40 0.05
+    let vf = (v(zx)-v(rail))*1000
+    let n = length(v(rail))
+    let k = 0
+    while k < n
+      let ii = 50 + 50*k
+      let vr = v(rail)[k]
+      let ff = vf[k]
+      echo "$vz $&ii $&vr $&ff" >> power_path.out
+      let k = k + 1
+    end
+  end
+  quit
+.endc
+.end

@@ -1,0 +1,46 @@
+* OpenSpand Respin - composite video resistor DAC (R4 270R data, R5 470R sync)
+* RP2350 GPIO modelled as an ideal 0 / 3.3 V source behind RGPIO (12 mA drive ~ 30 R).
+* Load: TV 75 R input; optionally J7 fitted (R3 75R to GND, i.e. on-board termination).
+.param VIO=3.3 RGPIO=30
+.param s=0 d=0 jt=1e9
+Vsync sync_i 0 {s*VIO}
+Vdata data_i 0 {d*VIO}
+Rgs sync_i sync {RGPIO}
+Rgd data_i data {RGPIO}
+R5 sync vid 470
+R4 data vid 270
+Rtv vid 0 75
+R3 vid j7 75
+Rj7 j7 0 {jt}
+.control
+  echo "state            sync data  J7   Vvideo(V)  Idata(mA) Isync(mA)" > video_dac.out
+  foreach j7r 1e9 0.001
+    alterparam jt = $j7r
+    foreach st 0 1 2 3
+      if $st = 0
+        alterparam s = 0
+        alterparam d = 0
+      end
+      if $st = 1
+        alterparam s = 1
+        alterparam d = 0
+      end
+      if $st = 2
+        alterparam s = 1
+        alterparam d = 1
+      end
+      if $st = 3
+        alterparam s = 0
+        alterparam d = 1
+      end
+      reset
+      op
+      let iv = v(vid)
+      let id = (v(data_i)-v(data))/30*1000
+      let is = (v(sync_i)-v(sync))/30*1000
+      echo "st$st j7r=$j7r $&iv $&id $&is" >> video_dac.out
+    end
+  end
+  quit
+.endc
+.end

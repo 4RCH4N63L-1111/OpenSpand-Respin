@@ -1,0 +1,54 @@
+** Drc report for OpenSpand_Respin.kicad_pcb **
+** Created on 2026-12-16T15:41:50 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 7 Footprint errors **
+[footprint_filters_mismatch]: OpenSpand_Respin:PinHeader_2x03_P2.54mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_2x??_*)
+    Local override; warning
+    @(120.8600 mm, 94.7400 mm): Footprint J2
+[footprint_filters_mismatch]: OpenSpand_Respin:PinHeader_2x04_P2.54mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_2x??_*)
+    Local override; warning
+    @(194.4400 mm, 100.3900 mm): Footprint J5
+[footprint_filters_mismatch]: OpenSpand_Respin:PinHeader_1x02_P2.54mm_Vertical doesn't match symbol's footprint filters (Connector*:*_1x??_*)
+    Local override; warning
+    @(190.8400 mm, 111.8000 mm): Footprint J7
+[footprint_symbol_field_mismatch]: Field 'Description_1' differs (PCB: '
+                        
+                            Microchip MCP23009-E/P I/O Expander, 18-Pin PDIP | Microchip Technology Inc. MCP23009-E/P
+                        
+', Schematic: '\n                        \n                            Microchip MCP23009-E/P I/O Expander, 18-Pin PDIP | Microchip Technology Inc. MCP23009-E/P\n                        \n')
+    Local override; warning
+    @(121.1300 mm, 101.7400 mm): Footprint U2
+[net_conflict]: No pad found for pin QSPI_SD3 in schematic
+    Local override; warning
+    @(156.6290 mm, 104.4821 mm): Footprint U3
+[footprint_filters_mismatch]: OpenSpand_Respin:ZX Video1 doesn't match symbol's footprint filters (Connector*:*_1x??_*)
+    Local override; warning
+    @(201.0250 mm, 117.7000 mm): Footprint VideoConnector1
+[footprint_symbol_field_mismatch]: Missing symbol field 'Sim.Device' in footprint
+    Local override; warning
+    @(156.7688 mm, 137.7696 mm): Footprint ZXE0
+
+** Ignored checks **
+    - Thermal relief connection to zone incomplete
+    - Board edge clearance violation
+    - Footprint has no courtyard defined
+    - Footprint has malformed courtyard
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Text height out of range
+    - Items not allowed
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
+
+** End of Report **

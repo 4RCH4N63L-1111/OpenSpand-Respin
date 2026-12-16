@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "OpenSpand_Respin")(type "KiCad")(uri "${KIPRJMOD}/OpenSpand_Respin.pretty")(options "")(descr "OpenSpand Respin footprints"))
+)

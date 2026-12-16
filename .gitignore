@@ -1,0 +1,10 @@
+# upstream OpenSpand clone used by tools/build.sh (see README)
+upstream/
+# KiCad local state / backups
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+*.lck
+# python
+__pycache__/
