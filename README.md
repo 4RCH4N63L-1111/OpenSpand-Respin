@@ -10,6 +10,38 @@ exactly as the original OpenSpand does. Sound and joystick hardware are removed.
 It runs the **unmodified, stock OpenSpand firmware**. Flash any release `.uf2`
 from the upstream project. No firmware fork is needed.
 
+## About this project
+
+The Sinclair ZX81 (1981) shipped with just 1 KiB of RAM. For four decades the
+fix has been a RAM pack hanging off the rear edge connector.
+[OpenSpand](https://codeberg.org/NollKollTroll/OpenSpand), by Adam Klotblixt
+and the ZX-Team, is a modern open-source take on that idea, in the spirit of
+the ZXpand+. A single RP2350 microcontroller sits directly on the Z80 bus and
+does several jobs in firmware:
+
+* it emulates the ROM and up to 56 KiB of RAM;
+* it regenerates a clean composite video signal;
+* it adds SD-card `LOAD`/`SAVE`, a real-time clock, and much more.
+
+The full OpenSpand also emulates AY/YM sound chips through an I2S DAC and has
+an Atari-style joystick port. Many people only want the core features:
+memory, SD storage and good video. The original board also needs some SMD
+soldering, which puts off a lot of first-time builders.
+
+**OpenSpand Respin** is the same design cut down to exactly that:
+
+* **Same core:** identical bus wiring and memory expansion, compatible with the
+  official firmware releases.
+* **No sound, no joystick:** the I2S DAC board, audio header, DE-9 and their
+  jumpers are gone.
+* **Through-hole only:** every part is soldered through the board or plugs in
+  on a header. The SD card is now a cheap, common plug-in micro-SD module.
+* **Cheaper to build:** fewer parts, and commodity parts where it doesn't cost
+  reliability.
+* **Reproducible:** the whole respin is generated from the upstream KiCad files
+  by scripts. It can be re-applied to future OpenSpand revisions, and each
+  change can be reviewed in code instead of trusted by eye.
+
 ## What you get
 
 Kept from OpenSpand V1.31, with identical wiring:
