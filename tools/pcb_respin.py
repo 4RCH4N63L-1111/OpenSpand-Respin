@@ -318,10 +318,66 @@ def main(src, netxml, dst):
             d.SetTextSize(pcbnew.VECTOR2I(int(sz.x * k), int(sz.y * k)))
             d.SetTextThickness(int(d.GetTextThickness() * k))
 
+    fix_silk_text(board)
+
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
 
     board.Save(dst)
+
+
+def _put(t, x, y, angle=None, hjust=None):
+    if angle is not None:
+        t.SetTextAngleDegrees(angle)
+    if hjust is not None:
+        t.SetHorizJustify(hjust)
+    t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+
+
+def fix_silk_text(board):
+    """Move silkscreen text off pads, other text and outlines, and out from
+    under the plug-in modules (Pico2XL, Tiny RTC) where it would be hidden."""
+    CENTER, LEFT, RIGHT = (pcbnew.GR_TEXT_H_ALIGN_CENTER, pcbnew.GR_TEXT_H_ALIGN_LEFT,
+                           pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    fp = board.FindFootprintByReference
+
+    # board title: front copy was under the Pico2XL (hidden once fitted, and
+    # over its USB/value text); back copy ran over U2's pads
+    for d in board.GetDrawings():
+        if d.GetClass() == "PCB_TEXT" and d.GetText() == "OpenSpand Respin":
+            d.SetText("OpenSpand\nRespin")
+            d.SetTextSize(pcbnew.VECTOR2I(MM(3.5), MM(3.5)))
+            d.SetTextThickness(MM(0.6))
+            if d.GetLayer() == pcbnew.F_SilkS:
+                _put(d, 126.0, 76.4, hjust=CENTER)       # free top-left corner
+            else:
+                _put(d, 155.0, 109.0, hjust=CENTER)      # bare underside of the Pico
+
+    # Pico2XL value: horizontal, clear of the USB outline
+    _put(fp("U3").Value(), 155.0, 96.6, angle=0, hjust=CENTER)
+
+    # External SPI label sat on C3's value and J2 pin 1: put it above the header
+    _put(fp("J2").Value(), 108.4, 87.0, angle=0, hjust=LEFT)
+
+    # D2 reference sat on R3's value: put it inside the diode body
+    _put(fp("D2").Reference(), 184.28, 121.0, angle=90, hjust=CENTER)
+    for g in fp("D2").GraphicalItems():                  # cathode "K" hit R3 pad 1
+        if g.GetClass() == "PCB_TEXT" and g.GetText() == "K":
+            _put(g, 184.28, 113.2, angle=0, hjust=CENTER)
+
+    # J7 value ran into J7's outline and the video socket pad
+    _put(fp("J7").Value(), 188.6, 110.9, angle=0, hjust=RIGHT)
+
+    # switch labels were cut by the RTC battery outline: put them inside it
+    _put(fp("SW0").Value(), 150.6, 71.5, angle=0, hjust=CENTER)
+    _put(fp("SW1").Value(), 159.6, 71.5, angle=0, hjust=CENTER)
+
+    # I2C pull-up values were crossed by the RTC battery outline
+    _put(fp("R1").Value(), 146.5, 88.1, angle=0, hjust=CENTER)
+    _put(fp("R2").Value(), 163.5, 88.1, angle=0, hjust=CENTER)
+
+    # mounting-hole reference printed on its own pad (clipped by the mask)
+    fp("H1").Reference().SetVisible(False)
 
 
 if __name__ == "__main__":
