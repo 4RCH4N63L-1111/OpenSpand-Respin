@@ -60,6 +60,8 @@ Kept from OpenSpand V1.31, with identical wiring:
 * Serial (UART) + I2C header J5 (e.g. the Bluetooth keyboard satellite) and the
   external SPI header J2.
 * Firmware update over the Pico2-XL's USB-C.
+* A 3D-printable two-part case that plugs onto the ZX81 as it is
+  ([docs/CASE.md](docs/CASE.md)).
 
 Removed:
 
@@ -78,7 +80,7 @@ Changed to through-hole:
 | C4 47 µF 1210 SMD MLCC | 47 µF 16 V radial electrolytic, 5 mm, 2 mm pitch |
 | C5 1 µF 1210 SMD MLCC | 1 µF 50 V X7R radial MLCC, 2.54 mm pitch |
 
-Apart from the gold edge-connector fingers there is now **no SMD pad on the board**.
+Apart from the unused gold pass-through fingers on the board edge there is now **no SMD pad on the board**.
 Every part is soldered through-hole or plugs in on a header.
 
 See [docs/CHANGES.md](docs/CHANGES.md) for every change and why it was made,
@@ -95,6 +97,7 @@ See [docs/CHANGES.md](docs/CHANGES.md) for every change and why it was made,
 
 | Ref | Qty | Part | Notes |
 | --- | --- | --- | --- |
+| ZXE0 | 1 | **46-way (2×23) double-sided card edge socket**, 0.1" (2.54 mm) pitch, 0.2" (5.08 mm) row spacing, through-hole | Keyed: contact pair 3 missing, to match the ZX81's key slot. Fitted on the bottom side; this is what plugs onto the ZX81 |
 | U3 | 1 | **Olimex Pico2-XL** (RP2350B) | Fit on 2×20 headers (two double rows), as on V1.31 |
 | U1 | 1 | "Tiny RTC" I2C module, DS1307 + AT24C32 | The EEPROM holds the saved config. See the battery note below |
 | U2 | 1 | MCP23009-E/P, DIP-18 | Use a DIP socket. Still needed: the firmware reads the Config button through it |
@@ -140,8 +143,10 @@ Upload [fabrication/OpenSpand_Respin_gerbers.zip](fabrication/OpenSpand_Respin_g
 * **4 layers**, 1.6 mm, 100.0 × 76.1 mm. Inner layers: In1 = +3.3 V plane, In2 = GND plane.
 * Minimum track / gap 0.127 mm (unchanged upstream routing), smallest drill 0.3 mm.
   This is within standard JLCPCB/PCBWay 4-layer rules, so no special options are needed.
-* The ZX81 edge connector is plain fingers on the board edge. HASL works.
-  ENIG and a bevelled edge give a nicer fit but are optional.
+* The board connects to the ZX81 through the 46-way card edge socket ZXE0
+  (see the BOM), soldered into the two rows of holes along the bottom edge. The
+  gold fingers on the board edge itself are an unused pass-through from
+  upstream, so HASL is fine and no bevel is needed.
 
 ## Assembly notes
 
@@ -162,9 +167,9 @@ Upload [fabrication/OpenSpand_Respin_gerbers.zip](fabrication/OpenSpand_Respin_g
      short jumpers instead.
    * A nylon standoff or a pad of foam tape under the far end of the module is
      recommended.
-6. The upstream 3D-printed case (`OpenSpand_1.3.1_*.stl`) was made for the
-   full-size SD socket at the top-left and for the DE-9. It has no opening for
-   the micro-SD module on the right, so expect to modify it or print a new one.
+6. **Case:** print the two shells in `case/` and screw the board in with three
+   M2 × 8 screws and washers. Fit the edge socket before the LEDs: the front
+   shell then sets the LED height. See [docs/CASE.md](docs/CASE.md).
 
 ## Firmware
 
@@ -197,7 +202,7 @@ tools/build.sh
 ```
 
 Requires KiCad 10 (`kicad-cli` and the `pcbnew` Python module), `ngspice`,
-`rsvg-convert` and `zip`.
+`rsvg-convert`, `zip` and OpenSCAD (for the case).
 
 | Script | Does |
 | --- | --- |
@@ -207,6 +212,7 @@ Requires KiCad 10 (`kicad-cli` and the `pcbnew` Python module), `ngspice`,
 | `tools/verify.py` | Pad-by-pad net comparison against upstream + open-circuit check |
 | `tools/make_footprints.py`, `tools/export_symlib.py` | New footprints, project symbol library |
 | `sim/*.cir` | ngspice decks for the video DAC, 5 V path and LEDs |
+| `tools/build_case.sh`, `tools/case_data.py` | The 3D-printed case: positions from the PCB, STL export, fit checks, renders (needs OpenSCAD) |
 
 Open `hardware/OpenSpand_Respin.kicad_pro` in KiCad 10 to inspect or edit the design.
 
@@ -216,7 +222,7 @@ OpenSpand hardware and software are by **Adam Klotblixt & ZX-Team**
 (<https://codeberg.org/NollKollTroll/OpenSpand>). This respin is a derivative
 work by **4RCH4N63L-1111**.
 
-* Hardware (schematic, PCB, footprints, Gerbers, docs): **CC BY-SA 4.0**,
+* Hardware (schematic, PCB, footprints, Gerbers, case, docs): **CC BY-SA 4.0**,
   same as upstream. See [LICENSE-CC-BY-SA-4.0.txt](LICENSE-CC-BY-SA-4.0.txt).
 * Scripts in `tools/`: **GPL-3.0**, same as the upstream software. See
   [LICENSE-GPL-3.0.txt](LICENSE-GPL-3.0.txt).

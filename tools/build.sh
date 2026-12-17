@@ -56,4 +56,5 @@ cd "$ROOT"
 python3 tools/verify.py "$UP/OpenSpandPico2XL.kicad_pcb" "$HW/OpenSpand_Respin.kicad_pcb" 2>&1 | quiet \
     | tee "$OUT/reports/verify.txt"
 (cd sim && for c in *.cir; do ngspice -b "$c" >/dev/null 2>&1; done)
+"$ROOT/tools/build_case.sh"
 echo "done -> $OUT"
