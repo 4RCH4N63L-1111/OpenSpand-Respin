@@ -319,6 +319,7 @@ def main(src, netxml, dst):
             d.SetTextThickness(int(d.GetTextThickness() * k))
 
     fix_silk_text(board)
+    fix_silk_outlines(board)
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
@@ -378,6 +379,28 @@ def fix_silk_text(board):
 
     # mounting-hole reference printed on its own pad (clipped by the mask)
     fp("H1").Reference().SetVisible(False)
+
+
+def fix_silk_outlines(board):
+    """Video socket outline: drop the tab drawn past the board edge (the
+    socket front overhangs it) and keep the 0.254 mm lines 0.15 mm (edge to edge) off the GND pads."""
+    vc = board.FindFootprintByReference("VideoConnector1")
+    P = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
+    for g in list(vc.GraphicalItems()):
+        if g.GetClass() != "PCB_SHAPE" or g.GetLayer() != pcbnew.F_SilkS:
+            continue
+        (x1, y1), (x2, y2) = [(round(ToMM(v.x), 3), round(ToMM(v.y), 3))
+                              for v in (g.GetStart(), g.GetEnd())]
+        if max(x1, x2) > 206.2:                       # tab past the edge
+            vc.Remove(g)
+            GRAVEYARD.append(g)
+        elif y1 == y2:                                # top / bottom: clear pad 2
+            g.SetStart(P(200.1, y1))
+            g.SetEnd(P(max(x1, x2), y1))
+        else:                                         # right side: clear side pad 2
+            top = min(y1, y2) < 117.7
+            g.SetStart(P(x1, 112.62 if top else 119.8))
+            g.SetEnd(P(x1, 115.6 if top else 122.78))
 
 
 if __name__ == "__main__":

@@ -92,8 +92,9 @@ def microsd_module():
     b += rect(x0, y0, x1, y1, "F.Fab", 0.1)
     b += rect(x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, "F.CrtYd", 0.05)
     # silk: body outline (kept on the board: the card end overhangs the PCB
-    # edge, which is 36 mm from pin 1 on the OpenSpand Respin) + card marker
-    xs = 35.4
+    # edge, which is 36 mm from pin 1 on the OpenSpand Respin) + card marker.
+    # The lines stop 2 mm short of the edge so they clear its rounded corner.
+    xs = 34.0
     b += line(x0 - 0.12, y0 - 0.12, xs, y0 - 0.12, "F.SilkS")
     b += line(x0 - 0.12, y1 + 0.12, xs, y1 + 0.12, "F.SilkS")
     b += line(x0 - 0.12, y0 - 0.12, x0 - 0.12, y1 + 0.12, "F.SilkS")
