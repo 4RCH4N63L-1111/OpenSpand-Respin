@@ -7,6 +7,10 @@ exactly as the original OpenSpand does. Sound and joystick hardware are removed.
 
 ![Top of the OpenSpand Respin PCB](docs/img/pcb_top.png)
 
+![The 3D-printed two-part case, exploded: front shell, board, back shell](docs/img/case_exploded.png)
+
+*The 3D-printable case: front shell (ZX81 side), board, back shell. See [docs/CASE.md](docs/CASE.md).*
+
 It runs the **unmodified, stock OpenSpand firmware**. Flash any release `.uf2`
 from the upstream project. No firmware fork is needed.
 
